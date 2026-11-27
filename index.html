@@ -452,7 +452,6 @@ body:has(.reach[open]){overflow:hidden}
       <a href="#about">About</a>
       <a href="#roles">Roles</a>
       <a href="#experience">Experience</a>
-      <a href="#impact">Impact</a>
       <a href="#skills">Skills</a>
       <a href="#education">Education</a>
       <a href="#contact">Contact</a>
@@ -472,7 +471,7 @@ body:has(.reach[open]){overflow:hidden}
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <span style="--i:0" class="rise status"><i></i>Open to work · DevOps · Cloud · DevSecOps · SRE · Platform · Release · Infra</span>
+        <span style="--i:0" class="rise status"><i></i>Open to work · DevOps, Cloud &amp; SRE roles</span>
         <h1 class="rise" style="--i:1">Ajay Chakravarthy G</h1>
         <p style="--i:2" class="rise role">DevOps Engineer · GitLab CI/CD · Kubernetes · AWS · DevSecOps</p>
         <p style="--i:3" class="rise lead">I build and run the CI/CD pipelines, Kubernetes platforms and security checks behind digital banking products used by banks. I have close to 3 years of experience at a product fintech company and was promoted twice in two years.</p>
@@ -606,7 +605,7 @@ body:has(.reach[open]){overflow:hidden}
           <span class="ch-node" aria-hidden="true">02</span>
           <div class="card ch-card">
             <h3>General CI/CD pipelines</h3>
-            <p>Next I built general pipelines for Java and Angular projects. Each one builds the code, publishes the JAR or WAR to <strong>Nexus</strong> with Maven or the Gradle wrapper, runs a <strong>SonarQube</strong> scan, and closes the pipeline.</p>
+            <p>Next I built general pipelines for Java and Angular projects. Each one builds the code, publishes the JAR or WAR to <strong>Nexus</strong> with Maven or the Gradle wrapper, runs a <strong>SonarQube</strong> scan, and closes the pipeline. Along the way I moved the whole Mobeix platform <strong>from Jenkins to GitLab CI/CD</strong>, with one central trigger that runs <strong>15+ downstream pipelines</strong>.</p>
             <div class="ch-logos"><span class="lg"><span class="lg-ic"><img src="icons/gitlab.svg" alt="" loading="lazy"></span>GitLab CI</span><span class="lg"><span class="lg-ic"><img src="icons/java.svg" alt="" loading="lazy"></span>Java</span><span class="lg"><span class="lg-ic"><img src="icons/angular.svg" alt="" loading="lazy"></span>Angular</span><span class="lg"><span class="lg-ic"><img src="icons/apachemaven.svg" alt="" loading="lazy"></span>Maven</span><span class="lg"><span class="lg-ic"><img src="icons/gradle.svg" alt="" loading="lazy"></span>Gradle</span><span class="lg"><span class="lg-ic"><img src="icons/sonatype.svg" alt="" loading="lazy"></span>Nexus</span><span class="lg"><span class="lg-ic"><img src="icons/sonarqubeserver.svg" alt="" loading="lazy"></span>SonarQube</span></div>
           </div>
         </li>
@@ -614,7 +613,7 @@ body:has(.reach[open]){overflow:hidden}
           <span class="ch-node" aria-hidden="true">03</span>
           <div class="card ch-card">
             <h3>Platform images and a modern repo structure</h3>
-            <p>We keep a <strong>separate repository for our platform images</strong>. Our product repos follow a modern DevOps structure: one repo builds the Java and Angular code, pushes artifacts to Nexus, runs the Sonar scan, then <strong>builds the container image and publishes it to the Docker and Nexus registries</strong>.</p>
+            <p>We keep a <strong>separate repository for our platform images</strong>. Our product repos follow a modern DevOps structure: one repo builds the Java and Angular code, pushes artifacts to Nexus, runs the Sonar scan, then <strong>builds the container image and publishes it to the Docker and Nexus registries</strong>. I turned this into <strong>reusable GitLab CI templates</strong> that <strong>50+ developers</strong> now set up on their own.</p>
             <div class="ch-logos"><span class="lg"><span class="lg-ic"><img src="icons/docker.svg" alt="" loading="lazy"></span>Docker</span><span class="lg"><span class="lg-ic"><img src="icons/podman.svg" alt="" loading="lazy"></span>Podman</span><span class="lg"><span class="lg-ic"><img src="icons/sonatype.svg" alt="" loading="lazy"></span>Nexus registry</span><span class="lg"><span class="lg-ic"><img src="icons/sonarqubeserver.svg" alt="" loading="lazy"></span>SonarQube</span></div>
           </div>
         </li>
@@ -630,7 +629,7 @@ body:has(.reach[open]){overflow:hidden}
           <span class="ch-node" aria-hidden="true">05</span>
           <div class="card ch-card">
             <h3>Product setup across environments</h3>
-            <p>Then I moved into setting up our product itself: for <strong>new project onboarding</strong>, in <strong>dev environments</strong>, and for some projects in <strong>UAT and SIT</strong>. I wrote the setup documentation for each one.</p>
+            <p>Then I moved into setting up our product itself: for <strong>new project onboarding</strong>, in <strong>dev environments</strong>, and for some projects in <strong>UAT and SIT</strong>. I wrote the setup documentation for each one, and later automated it with <strong>Claude Code skills</strong> that pull the release from Nexus and set up the full Docker stack with <strong>one command</strong>.</p>
             <div class="ch-logos"><span class="lg"><span class="lg-ic"><img src="icons/linux.svg" alt="" loading="lazy"></span>Linux</span><span class="lg"><span class="lg-ic"><img src="icons/redhat.svg" alt="" loading="lazy"></span>RHEL</span><span class="lg"><span class="lg-ic"><img src="icons/ubuntu.svg" alt="" loading="lazy"></span>Ubuntu</span><span class="lg"><span class="lg-ic"><img src="icons/docker.svg" alt="" loading="lazy"></span>Docker</span><span class="lg"><span class="lg-ic"><img src="icons/confluence.svg" alt="" loading="lazy"></span>Docs</span></div>
           </div>
         </li>
@@ -638,7 +637,7 @@ body:has(.reach[open]){overflow:hidden}
           <span class="ch-node" aria-hidden="true">06</span>
           <div class="card ch-card">
             <h3>Troubleshooting with clients and teams</h3>
-            <p>I take part in troubleshooting <strong>with bank clients</strong> and <strong>internally with the development team</strong>, and I fix CI/CD problems for the dev and QA teams so their pipelines keep moving.</p>
+            <p>I take part in troubleshooting <strong>with bank clients</strong> and <strong>internally with the development team</strong>, and I fix CI/CD problems for the dev and QA teams so their pipelines keep moving. I also set up <strong>Prometheus, Grafana and Kibana alerts</strong> and take <strong>on-call shifts</strong> for production, pre-prod and SIT.</p>
             <div class="ch-logos"><span class="lg"><span class="lg-ic"><img src="icons/gnubash.svg" alt="" loading="lazy"></span>Bash</span><span class="lg"><span class="lg-ic"><img src="icons/elasticsearch.svg" alt="" loading="lazy"></span>Elasticsearch</span><span class="lg"><span class="lg-ic"><img src="icons/kibana.svg" alt="" loading="lazy"></span>Kibana</span><span class="lg"><span class="lg-ic"><img src="icons/grafana.svg" alt="" loading="lazy"></span>Grafana</span></div>
           </div>
         </li>
@@ -646,7 +645,7 @@ body:has(.reach[open]){overflow:hidden}
           <span class="ch-node" aria-hidden="true">07</span>
           <div class="card ch-card">
             <h3>DevSecOps, built into every pipeline</h3>
-            <p>Security came back, this time as part of CI/CD. I added <strong>Mend</strong>, <strong>Semgrep</strong>, <strong>Trivy</strong> and <strong>OSV</strong> scanning, <strong>SBOM</strong> generation and <strong>Cosign</strong> image signing, plus <strong>JaCoCo</strong> code coverage feeding SonarQube.</p>
+            <p>Security came back, this time as part of CI/CD. I added <strong>Mend</strong>, <strong>Semgrep</strong>, <strong>Trivy</strong> and <strong>OSV</strong> scanning, <strong>SBOM</strong> generation and <strong>Cosign</strong> image signing, plus <strong>JaCoCo</strong> code coverage feeding SonarQube. Scanning only the components that changed <strong>cut scan time by 70%</strong>.</p>
             <div class="ch-logos"><span class="lg"><span class="lg-ic"><b class="mono-ic" style="--m:#FF6A00">M</b></span>Mend</span><span class="lg"><span class="lg-ic"><b class="mono-ic" style="--m:#1B9C85">SG</b></span>Semgrep</span><span class="lg"><span class="lg-ic"><img src="icons/trivy.svg" alt="" loading="lazy"></span>Trivy</span><span class="lg"><span class="lg-ic"><b class="mono-ic" style="--m:#4285F4">OSV</b></span>OSV</span><span class="lg"><span class="lg-ic"><b class="mono-ic" style="--m:#6B46C1">SBOM</b></span>SBOM</span><span class="lg"><span class="lg-ic"><img src="icons/sigstore.svg" alt="" loading="lazy"></span>Cosign</span><span class="lg"><span class="lg-ic"><b class="mono-ic" style="--m:#B5292D">JC</b></span>JaCoCo</span></div>
           </div>
         </li>
@@ -662,7 +661,7 @@ body:has(.reach[open]){overflow:hidden}
           <span class="ch-node" aria-hidden="true">09</span>
           <div class="card ch-card">
             <h3>The AI era</h3>
-            <p>I built an <strong>AI chatbot in Python</strong> with backend APIs powered by <strong>Google Gemini and AWS Bedrock</strong>, and an AI code-review bot that comments on GitLab merge requests.</p>
+            <p>I built an <strong>AI chatbot in Python</strong> with backend APIs powered by <strong>Google Gemini and AWS Bedrock</strong>, and an AI code-review bot that comments on GitLab merge requests, <strong>cutting manual review time by 80%</strong>.</p>
             <div class="ch-logos"><span class="lg"><span class="lg-ic"><img src="icons/python.svg" alt="" loading="lazy"></span>Python</span><span class="lg"><span class="lg-ic"><img src="icons/googlegemini.svg" alt="" loading="lazy"></span>Gemini</span><span class="lg"><span class="lg-ic"><img src="icons/aws.svg" alt="" loading="lazy"></span>AWS Bedrock</span><span class="lg"><span class="lg-ic"><img src="icons/claude.svg" alt="" loading="lazy"></span>Claude</span></div>
           </div>
         </li>
@@ -712,51 +711,6 @@ body:has(.reach[open]){overflow:hidden}
         <span class="yr">2021 – 2023</span>
         <div><h4>Career break</h4><p>Took time off to support my family through an unexpected situation.</p></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= IMPACT ================= -->
-<section class="block" id="impact">
-  <div class="wrap">
-    <div class="sec-head reveal"><div><p class="kicker">Impact</p><h2>Selected work</h2></div><p>Measurable results from projects I designed and delivered.</p></div>
-    <div class="impact">
-      <article class="card proj reveal">
-        <span class="metric">−80%</span><span class="metric-l">manual code-review time</span>
-        <h3>AI code-review bot for GitLab</h3>
-        <p>Reads merge request changes, reviews them with the Claude and Gemini APIs, and posts structured comments on the MR, so human reviewers start with the obvious issues already flagged.</p>
-        <div class="tags"><span class="tag">Claude API</span><span class="tag">Gemini API</span><span class="tag">GitLab API</span><span class="tag">Python</span></div>
-      </article>
-      <article class="card proj reveal">
-        <span class="metric">−70%</span><span class="metric-l">security scan time</span>
-        <h3>Security pipeline that scans only what changed</h3>
-        <p>Works out which of the five monorepo components changed and runs Semgrep, SonarQube and Trivy only on those, instead of scanning everything on every commit.</p>
-        <div class="tags"><span class="tag">Semgrep</span><span class="tag">SonarQube</span><span class="tag">Trivy</span><span class="tag">GitLab CI</span></div>
-      </article>
-      <article class="card proj reveal">
-        <span class="metric">15+</span><span class="metric-l">downstream pipelines</span>
-        <h3>Jenkins → GitLab CI/CD migration</h3>
-        <p>Moved the whole Mobeix banking platform off Jenkins. One central trigger now coordinates 15+ downstream pipelines in a single run.</p>
-        <div class="tags"><span class="tag">GitLab CI/CD</span><span class="tag">YAML</span><span class="tag">Nexus</span><span class="tag">Maven</span></div>
-      </article>
-      <article class="card proj reveal">
-        <span class="metric">50+</span><span class="metric-l">developers using it</span>
-        <h3>Reusable GitLab CI templates</h3>
-        <p>Modular pipeline templates that product teams set up themselves. Every repo builds, tests and publishes the same way, without a DevOps ticket.</p>
-        <div class="tags"><span class="tag">GitLab CI</span><span class="tag">GitLab Runner</span><span class="tag">EC2</span></div>
-      </article>
-      <article class="card proj reveal">
-        <span class="metric">1</span><span class="metric-l">command to install a product</span>
-        <h3>Automated product installs</h3>
-        <p>Claude Code skills that download a release from Nexus and set up the full Docker stack, turning a long manual install into a single command.</p>
-        <div class="tags"><span class="tag">Claude Code</span><span class="tag">Docker</span><span class="tag">Bash</span><span class="tag">Nexus</span></div>
-      </article>
-      <article class="card proj reveal">
-        <span class="metric">On-call</span><span class="metric-l">prod · pre-prod · SIT</span>
-        <h3>Monitoring &amp; on-call for banking services</h3>
-        <p>Prometheus, Grafana and Kibana alerts on production servers, plus after-hours on-call for production, pre-prod and SIT environments.</p>
-        <div class="tags"><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">Kibana</span><span class="tag">RKE2</span></div>
-      </article>
     </div>
   </div>
 </section>
