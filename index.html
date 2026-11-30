@@ -196,9 +196,10 @@ section.block + section.block{border-top:1px solid var(--line)}
 .cred p{font-size:14.5px;color:var(--muted)}
 
 /* ---------- contact ---------- */
-.contact{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:44px;background:var(--brand);color:#C9D4E8;border-radius:20px;border:0}
-:root[data-theme="dark"] .contact{background:var(--surface-2);color:var(--ink-2)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .contact{background:var(--surface-2);color:var(--ink-2)}}
+.contact{--cbg:var(--brand);display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;padding:44px;color:#C9D4E8;border-radius:20px;border:2px solid transparent;background:linear-gradient(var(--cbg),var(--cbg)) padding-box,linear-gradient(90deg,#1F5FD6,#3CCB95,#8E75B2,#FF9900,#1F5FD6,#3CCB95,#8E75B2,#FF9900,#1F5FD6) border-box;background-size:100% 100%,200% 100%;animation:borderFlow 10s linear infinite}
+@keyframes borderFlow{to{background-position:0 0,-200% 0}}
+:root[data-theme="dark"] .contact{--cbg:var(--surface-2);color:var(--ink-2)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .contact{--cbg:var(--surface-2);color:var(--ink-2)}}
 .contact h2{color:#fff;font-size:clamp(26px,3.2vw,34px);font-weight:800;margin-bottom:12px}
 :root[data-theme="dark"] .contact h2{color:var(--ink)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .contact h2{color:var(--ink)}}
@@ -414,6 +415,50 @@ body:has(.reach[open]){overflow:hidden}
 .js.intro .nav{animation:navIn .6s var(--ease) 1.6s backwards}
 .js.intro .hero .stats .stat{transition-delay:calc(var(--k,0) * 80ms + 1.9s)}
 
+
+/* ---------- motion v3 ---------- */
+/* typewriter */
+.typer{font-size:14px;color:var(--ink-2);margin:-6px 0 18px;min-height:1.6em;display:flex;align-items:center;gap:0;flex-wrap:wrap}
+.tp-pre{color:var(--ok);margin-right:8px}
+#typer{color:var(--ink)}
+.tp-caret{display:inline-block;width:8px;height:1.1em;margin-left:3px;background:var(--accent);animation:blink 1s steps(1) infinite;vertical-align:middle}
+/* marquee */
+.marquee{margin-top:22px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-track{display:flex;width:max-content;animation:mq 48s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+.mq-set{display:flex;gap:10px;padding-right:10px}
+.mq-item{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:13.5px;font-weight:500;color:var(--ink);white-space:nowrap;transition:transform .2s,border-color .2s}
+.mq-item:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.mq-item img{width:22px;height:22px;padding:3px;background:#fff;border-radius:50%;border:1px solid var(--line)}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* cursor spotlight */
+.card{position:relative;isolation:isolate}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--accent) 11%,transparent),transparent 60%)}
+@media (hover:hover) and (pointer:fine){.card:hover::before{opacity:1}}
+.contact.card::before{background:radial-gradient(480px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.09),transparent 60%)}
+/* portrait tilt */
+.portrait{perspective:900px}
+.portrait-frame{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease);transform-style:preserve-3d;position:relative}
+.portrait-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(600px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.22),transparent 45%);opacity:0;transition:opacity .4s}
+.portrait.tilting .portrait-frame{transition:transform .08s linear}
+.portrait.tilting .portrait-frame::after{opacity:1}
+/* word-by-word headings */
+.js .sec-head .w{display:inline-block;opacity:0;translate:0 .55em;transition:opacity .5s var(--ease),translate .7s var(--ease);transition-delay:calc(var(--w,0) * 70ms + 80ms)}
+.js .sec-head.in .w{opacity:1;translate:none}
+/* back to top */
+.totop{position:fixed;right:20px;bottom:20px;z-index:55;width:48px;height:48px;border-radius:50%;border:0;background:var(--surface);box-shadow:var(--shadow);cursor:pointer;display:grid;place-items:center;opacity:0;scale:.6;pointer-events:none;transition:opacity .3s,scale .35s var(--ease),transform .2s}
+.totop.show{opacity:1;scale:1;pointer-events:auto}
+.totop:hover{transform:translateY(-3px)}
+.totop .ring{position:absolute;inset:0;width:48px;height:48px;rotate:-90deg}
+.totop .ring circle{fill:none;stroke-width:3;stroke:var(--line)}
+.totop .ring .ring-p{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:132;stroke-dashoffset:calc(132 - 132 * var(--p,0))}
+.totop .arrow{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+/* ripple */
+.btn{position:relative;overflow:hidden}
+.rpl{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.25;transform:scale(0);animation:rpl .6s ease-out forwards}
+@keyframes rpl{to{transform:scale(1);opacity:0}}
+@media (max-width:620px){.totop{right:14px;bottom:14px;width:44px;height:44px}.totop .ring{width:44px;height:44px}.typer{font-size:12.5px}}
+
 /* ---------- responsive ---------- */
 @media (max-width:1000px){
   .stats{grid-template-columns:repeat(3,1fr)}
@@ -463,10 +508,11 @@ body:has(.reach[open]){overflow:hidden}
 .pipe-demo + .pipe-time{margin-left:0}
 .verify{font-size:13.5px;margin-top:6px}
 @media (max-width:380px){.brand{font-size:14px;gap:8px}.nav-in{gap:10px}.nav-act{gap:6px}.icon-btn{width:34px;height:34px}.nav .btn-cv{padding:0 10px}}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.js .reveal,.js .hero .rise,.js .portrait,.js .sgroup .tool,.js .ch .lg,.js .stats .stat,.js .ladder .rung{opacity:1!important;transform:none!important;translate:none!important;scale:none!important;filter:none!important}.sec-head h2::after{scale:1 1}.intro-splash{display:none!important}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.js .reveal,.js .hero .rise,.js .portrait,.js .sgroup .tool,.js .ch .lg,.js .stats .stat,.js .ladder .rung{opacity:1!important;transform:none!important;translate:none!important;scale:none!important;filter:none!important}.sec-head h2::after{scale:1 1}.intro-splash{display:none!important}.js .sec-head .w{opacity:1!important;translate:none!important}.mq-track{animation:none!important}}
 @media print{
   .js .reveal,.js .hero .rise{opacity:1!important;transform:none!important}
-  .progress,.console,.intro-splash,.hero-bg{display:none!important}
+  .progress,.console,.intro-splash,.hero-bg,.totop,.marquee,.typer{display:none!important}
+  .js .sec-head .w{opacity:1!important;translate:none!important}
   .js .reveal,.js .sgroup .tool,.js .ch .lg,.js .stats .stat,.js .ladder .rung{opacity:1!important;translate:none!important;scale:none!important;filter:none!important}
   .nav,.cta,.contact .btn,.portrait-card{display:none!important}
   body{background:#fff}
@@ -535,13 +581,14 @@ body:has(.reach[open]){overflow:hidden}
         <span style="--i:0" class="rise status"><i></i>Open to work · DevOps, Cloud &amp; SRE roles</span>
         <h1 class="rise" style="--i:1">Ajay Chakravarthy G</h1>
         <p style="--i:2" class="rise role">DevOps Engineer · GitLab CI/CD · Kubernetes · AWS · DevSecOps</p>
-        <p style="--i:3" class="rise lead">I build and run the CI/CD pipelines, Kubernetes platforms and security checks behind digital banking products used by banks. I have close to 3 years of experience at a product fintech company and was promoted twice in two years.</p>
-        <div style="--i:4" class="rise hero-meta">
+        <p style="--i:3" class="rise typer mono" aria-hidden="true"><span class="tp-pre">$ currently:</span> <span id="typer">shipping GitLab CI/CD pipelines</span><span class="tp-caret"></span></p>
+        <p style="--i:4" class="rise lead">I build and run the CI/CD pipelines, Kubernetes platforms and security checks behind digital banking products used by banks. I have close to 3 years of experience at a product fintech company and was promoted twice in two years.</p>
+        <div style="--i:5" class="rise hero-meta">
           <span><svg><use href="#i-pin"/></svg>Chennai, India</span>
           <span><svg><use href="#i-plane"/></svg>Open to Bangalore · Hyderabad · Coimbatore</span>
           <span><svg><use href="#i-brief"/></svg>DevOps Engineer at Tagit</span>
         </div>
-        <div style="--i:5" class="rise cta">
+        <div style="--i:6" class="rise cta">
           <a class="btn btn-primary" href="AjayChakravarthyG_DevOps_resume.pdf" download><svg><use href="#i-dl"/></svg>Download CV</a>
           <a class="btn" href="mailto:ajay.chakravarthyg@gmail.com"><svg><use href="#i-mail"/></svg>Email me</a>
           <a class="btn" href="https://www.linkedin.com/in/g-ajay-chakravarthy/" target="_blank" rel="noopener"><svg><use href="#i-in"/></svg>LinkedIn</a>
@@ -564,6 +611,9 @@ body:has(.reach[open]){overflow:hidden}
       <div class="stat" role="listitem"><b><span class="count" data-to="15">15</span>+</b><span>pipelines run from one central trigger</span></div>
       <div class="stat" role="listitem"><b><span class="count" data-to="70">70</span>%</b><span>faster security scans</span></div>
       <div class="stat" role="listitem"><b><span class="count" data-to="80">80</span>%</b><span>less manual code-review time</span></div>
+    </div>
+    <div class="marquee rise" style="--i:7" aria-hidden="true">
+      <div class="mq-track"><div class="mq-set"><span class="mq-item"><img src="icons/gitlab.svg" alt="" loading="lazy">GitLab CI/CD</span><span class="mq-item"><img src="icons/kubernetes.svg" alt="" loading="lazy">Kubernetes</span><span class="mq-item"><img src="icons/docker.svg" alt="" loading="lazy">Docker</span><span class="mq-item"><img src="icons/argocd.svg" alt="" loading="lazy">Argo CD</span><span class="mq-item"><img src="icons/aws.svg" alt="" loading="lazy">AWS</span><span class="mq-item"><img src="icons/jenkins.svg" alt="" loading="lazy">Jenkins</span><span class="mq-item"><img src="icons/sonarqubeserver.svg" alt="" loading="lazy">SonarQube</span><span class="mq-item"><img src="icons/trivy.svg" alt="" loading="lazy">Trivy</span><span class="mq-item"><img src="icons/sigstore.svg" alt="" loading="lazy">Cosign</span><span class="mq-item"><img src="icons/prometheus.svg" alt="" loading="lazy">Prometheus</span><span class="mq-item"><img src="icons/grafana.svg" alt="" loading="lazy">Grafana</span><span class="mq-item"><img src="icons/elasticsearch.svg" alt="" loading="lazy">Elasticsearch</span><span class="mq-item"><img src="icons/apachemaven.svg" alt="" loading="lazy">Maven</span><span class="mq-item"><img src="icons/gradle.svg" alt="" loading="lazy">Gradle</span><span class="mq-item"><img src="icons/sonatype.svg" alt="" loading="lazy">Nexus</span><span class="mq-item"><img src="icons/rancher.svg" alt="" loading="lazy">Rancher RKE2</span><span class="mq-item"><img src="icons/podman.svg" alt="" loading="lazy">Podman</span><span class="mq-item"><img src="icons/python.svg" alt="" loading="lazy">Python</span><span class="mq-item"><img src="icons/linux.svg" alt="" loading="lazy">Linux</span><span class="mq-item"><img src="icons/githubactions.svg" alt="" loading="lazy">GitHub Actions</span></div><div class="mq-set" aria-hidden="true"><span class="mq-item"><img src="icons/gitlab.svg" alt="" loading="lazy">GitLab CI/CD</span><span class="mq-item"><img src="icons/kubernetes.svg" alt="" loading="lazy">Kubernetes</span><span class="mq-item"><img src="icons/docker.svg" alt="" loading="lazy">Docker</span><span class="mq-item"><img src="icons/argocd.svg" alt="" loading="lazy">Argo CD</span><span class="mq-item"><img src="icons/aws.svg" alt="" loading="lazy">AWS</span><span class="mq-item"><img src="icons/jenkins.svg" alt="" loading="lazy">Jenkins</span><span class="mq-item"><img src="icons/sonarqubeserver.svg" alt="" loading="lazy">SonarQube</span><span class="mq-item"><img src="icons/trivy.svg" alt="" loading="lazy">Trivy</span><span class="mq-item"><img src="icons/sigstore.svg" alt="" loading="lazy">Cosign</span><span class="mq-item"><img src="icons/prometheus.svg" alt="" loading="lazy">Prometheus</span><span class="mq-item"><img src="icons/grafana.svg" alt="" loading="lazy">Grafana</span><span class="mq-item"><img src="icons/elasticsearch.svg" alt="" loading="lazy">Elasticsearch</span><span class="mq-item"><img src="icons/apachemaven.svg" alt="" loading="lazy">Maven</span><span class="mq-item"><img src="icons/gradle.svg" alt="" loading="lazy">Gradle</span><span class="mq-item"><img src="icons/sonatype.svg" alt="" loading="lazy">Nexus</span><span class="mq-item"><img src="icons/rancher.svg" alt="" loading="lazy">Rancher RKE2</span><span class="mq-item"><img src="icons/podman.svg" alt="" loading="lazy">Podman</span><span class="mq-item"><img src="icons/python.svg" alt="" loading="lazy">Python</span><span class="mq-item"><img src="icons/linux.svg" alt="" loading="lazy">Linux</span><span class="mq-item"><img src="icons/githubactions.svg" alt="" loading="lazy">GitHub Actions</span></div></div>
     </div>
   </div>
 </section>
@@ -901,6 +951,11 @@ body:has(.reach[open]){overflow:hidden}
   </form>
 </dialog>
 
+<button class="totop" id="totop" type="button" aria-label="Back to top">
+  <svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle class="ring-p" cx="24" cy="24" r="21"/></svg>
+  <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg>
+</button>
+
 <footer>
   <div class="wrap">
     <span>© <span id="yr">2026</span> Ajay Chakravarthy G · DevOps Engineer</span>
@@ -933,6 +988,56 @@ body:has(.reach[open]){overflow:hidden}
     }
   }
   addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll); onScroll();
+
+
+  /* ---- motion v3 ---- */
+  var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  /* word split */
+  [].forEach.call(document.querySelectorAll('.sec-head h2'),function(h){
+    var words=h.textContent.trim().split(/\s+/);
+    h.setAttribute('aria-label',h.textContent.trim());
+    h.innerHTML=words.map(function(w,i){return '<span class="w" aria-hidden="true" style="--w:'+i+'">'+w.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>'}).join(' ');
+  });
+  /* typewriter */
+  var ty=document.getElementById('typer');
+  if(ty && !reduce){
+    var phrases=['shipping GitLab CI/CD pipelines','running Kubernetes with Argo CD','scanning SBOMs with Trivy & OSV','supporting releases with bank clients','troubleshooting production & RCA','building AI tools with Gemini & Bedrock'];
+    var pi=0, ci=phrases[0].length, del=true;
+    (function tick(){
+      var ph=phrases[pi];
+      if(del){ ci--; ty.textContent=ph.slice(0,ci); if(ci<=0){ del=false; pi=(pi+1)%phrases.length; } setTimeout(tick,28); }
+      else { ci++; ty.textContent=phrases[pi].slice(0,ci); if(ci>=phrases[pi].length){ del=true; setTimeout(tick,2200); } else setTimeout(tick,55); }
+    })();
+  }
+  /* spotlight */
+  if(fine){
+    document.addEventListener('pointermove',function(e){
+      var c=e.target.closest && e.target.closest('.card'); if(!c) return;
+      var r=c.getBoundingClientRect(); c.style.setProperty('--mx',(e.clientX-r.left)+'px'); c.style.setProperty('--my',(e.clientY-r.top)+'px');
+    },{passive:true});
+  }
+  /* portrait tilt */
+  var pt=document.querySelector('.portrait'), pf=document.querySelector('.portrait-frame');
+  if(pt && fine && !reduce){
+    pt.addEventListener('pointermove',function(e){
+      var r=pf.getBoundingClientRect(), x=(e.clientX-r.left)/r.width, y=(e.clientY-r.top)/r.height;
+      pt.classList.add('tilting'); pf.style.setProperty('--ry',((x-.5)*12).toFixed(2)+'deg'); pf.style.setProperty('--rx',((.5-y)*10).toFixed(2)+'deg');
+      pf.style.setProperty('--gx',(x*100).toFixed(1)+'%'); pf.style.setProperty('--gy',(y*100).toFixed(1)+'%');
+    });
+    pt.addEventListener('pointerleave',function(){ pt.classList.remove('tilting'); pf.style.setProperty('--rx','0deg'); pf.style.setProperty('--ry','0deg'); });
+  }
+  /* back to top */
+  var tt=document.getElementById('totop');
+  function onTop(){ var h=document.documentElement, max=h.scrollHeight-h.clientHeight; tt.style.setProperty('--p',max>0?(h.scrollTop/max).toFixed(4):0); tt.classList.toggle('show',h.scrollTop>600); }
+  addEventListener('scroll',onTop,{passive:true}); onTop();
+  tt.addEventListener('click',function(){ scrollTo({top:0,behavior:reduce?'auto':'smooth'}); });
+  /* ripple */
+  if(!reduce) document.addEventListener('click',function(e){
+    var b=e.target.closest && e.target.closest('.btn'); if(!b) return;
+    var r=b.getBoundingClientRect(), d=Math.max(r.width,r.height)*2, sp=document.createElement('span');
+    sp.className='rpl'; sp.style.width=sp.style.height=d+'px'; sp.style.left=(e.clientX-r.left-d/2)+'px'; sp.style.top=(e.clientY-r.top-d/2)+'px';
+    b.appendChild(sp); setTimeout(function(){ sp.remove(); },650);
+  });
 
   /* stagger indexes */
   [].forEach.call(document.querySelectorAll('.sgroup'),function(g){ [].forEach.call(g.querySelectorAll('.tool'),function(t,i){t.style.setProperty('--k',i)}); });
