@@ -624,7 +624,7 @@ body:has(.reach[open]){overflow:hidden}
     <div class="sec-head reveal" data-anim="blur"><div><p class="kicker">About</p><h2>Summary</h2></div></div>
     <div class="about">
       <div class="about-text reveal" data-anim="left">
-        <p>I&rsquo;m a <strong>DevOps Engineer with ~3 years of hands-on experience</strong> in CI/CD automation at <strong>Tagit</strong>, a product-based fintech company. Banks use its Mobeix platform to run their digital banking apps.</p>
+        <p>I&rsquo;m a <strong>DevOps Engineer with ~3 years of hands-on experience</strong> in CI/CD automation at <strong>Tagit</strong>, a product-based fintech company. Banks use its platform to run their digital banking apps.</p>
         <p>I build and improve <strong>GitLab CI/CD pipelines for microservices</strong>, ship containers with <strong>Docker and Kubernetes</strong>, and run AWS infrastructure for our CI and applications (EC2, ECR, ELB, EKS, Aurora). Security checks are part of every pipeline I build, not something added at the end.</p>
         <p>I also help keep production running. I troubleshoot production servers, carry out root cause analysis (RCA) after incidents, set up monitoring alerts, and take on-call shifts for production, pre-prod and SIT environments. I support releases with our development and QA teams and with bank customers, from build to production rollout.</p>
       </div>
@@ -652,7 +652,7 @@ body:has(.reach[open]){overflow:hidden}
     <div class="roles">
       <article class="card role-card reveal" data-anim="zoom">
         <h3><span><svg><use href="#i-pipe"/></svg></span>DevOps Engineer</h3>
-        <p>Moved the Mobeix platform from Jenkins to GitLab CI/CD, built pipelines for 10+ microservice repos, and set up one central trigger that drives 15+ downstream pipelines.</p>
+        <p>Moved the platform from Jenkins to GitLab CI/CD, built pipelines for 10+ microservice repos, and set up one central trigger that drives 15+ downstream pipelines.</p>
       </article>
       <article class="card role-card reveal" data-anim="zoom">
         <h3><span><svg><use href="#i-cloud"/></svg></span>Cloud Engineer</h3>
@@ -692,7 +692,7 @@ body:has(.reach[open]){overflow:hidden}
         <span class="org-logo"><img src="tagit.png" alt="Tagit logo" width="440" height="274"></span>
         <div>
           <h3>Tagit</h3>
-          <p>Product-based fintech · Builds the Mobeix digital banking platforms used by banks · Chennai</p>
+          <p>Product-based fintech · Builds digital banking platforms for banks · Chennai</p>
         </div>
         <span class="tenure">May 2024 – Present</span>
       </div>
@@ -716,7 +716,7 @@ body:has(.reach[open]){overflow:hidden}
           <span class="ch-node" aria-hidden="true">02</span>
           <div class="card ch-card">
             <h3>General CI/CD pipelines</h3>
-            <p>Next, I built standard CI pipelines for Java and Angular projects. Each one builds the code, publishes the JAR or WAR to <strong>Nexus</strong> with Maven or the Gradle wrapper, runs a <strong>SonarQube</strong> scan, and closes the pipeline. Along the way I moved the whole Mobeix platform <strong>from Jenkins to GitLab CI/CD</strong>, with one central trigger that runs <strong>15+ downstream pipelines</strong>.</p>
+            <p>Next, I built standard CI pipelines for Java and Angular projects. Each one builds the code, publishes the JAR or WAR to <strong>Nexus</strong> with Maven or the Gradle wrapper, runs a <strong>SonarQube</strong> scan, and closes the pipeline. Along the way I moved the whole platform <strong>from Jenkins to GitLab CI/CD</strong>, with one central trigger that runs <strong>15+ downstream pipelines</strong>.</p>
             <div class="ch-logos"><span class="lg"><span class="lg-ic"><img src="icons/gitlab.svg" alt="" loading="lazy"></span>GitLab CI</span><span class="lg"><span class="lg-ic"><img src="icons/java.svg" alt="" loading="lazy"></span>Java</span><span class="lg"><span class="lg-ic"><img src="icons/angular.svg" alt="" loading="lazy"></span>Angular</span><span class="lg"><span class="lg-ic"><img src="icons/apachemaven.svg" alt="" loading="lazy"></span>Maven</span><span class="lg"><span class="lg-ic"><img src="icons/gradle.svg" alt="" loading="lazy"></span>Gradle</span><span class="lg"><span class="lg-ic"><img src="icons/sonatype.svg" alt="" loading="lazy"></span>Nexus</span><span class="lg"><span class="lg-ic"><img src="icons/sonarqubeserver.svg" alt="" loading="lazy"></span>SonarQube</span></div>
           </div>
         </li>
@@ -1105,17 +1105,17 @@ body:has(.reach[open]){overflow:hidden}
   if(stages.length){
     var status=document.getElementById('pStatus'), ptime=document.getElementById('pTime'), cl=document.getElementById('cLine');
     var logs={
-      'maven-build':['mvn -B clean verify -DskipTests=false','[INFO] Building mobeix-core 6.4.2','[INFO] BUILD SUCCESS'],
+      'maven-build':['mvn -B clean verify -DskipTests=false','[INFO] Building core-service 6.4.2','[INFO] BUILD SUCCESS'],
       'angular-build':['npm ci && npx ng build --configuration production','✔ Browser application bundle generation complete.'],
       'unit-tests · jacoco':['mvn test jacoco:report','Tests run: 1,284, Failures: 0, Errors: 0','JaCoCo coverage: 81.4%'],
       'sonarqube-scan':['mvn sonar:sonar -Dsonar.qualitygate.wait=true','Quality Gate status: PASSED'],
       'semgrep-sast':['semgrep ci --config p/java --config p/secrets','Findings: 0 blocking'],
-      'nexus-publish':['./gradlew publish  # → nexus/releases','Uploaded mobeix-core-6.4.2.war'],
-      'docker-build · sbom':['docker build -t nexus.local/mobeix/core:6.4.2 .','syft mobeix/core:6.4.2 -o cyclonedx-json > sbom.json','SBOM written: 412 components'],
+      'nexus-publish':['./gradlew publish  # → nexus/releases','Uploaded core-service-6.4.2.war'],
+      'docker-build · sbom':['docker build -t nexus.local/platform/core-service:6.4.2 .','syft platform/core-service:6.4.2 -o cyclonedx-json > sbom.json','SBOM written: 412 components'],
       'trivy-sbom-scan':['trivy sbom --severity HIGH,CRITICAL sbom.json','Total: 0 (HIGH: 0, CRITICAL: 0)'],
       'osv-sbom-scan · alt':['osv-scanner scan --sbom=sbom.json','No issues found'],
-      'cosign-sign':['cosign sign --key k8s://ci/cosign mobeix/core:6.4.2','Pushing signature to: nexus.local/mobeix/core'],
-      'argocd-sync · nightly':['argocd app sync mobeix-nightly --prune','Health: Healthy · Sync: Synced ✔']
+      'cosign-sign':['cosign sign --key k8s://ci/cosign platform/core-service:6.4.2','Pushing signature to: nexus.local/platform/core-service'],
+      'argocd-sync · nightly':['argocd app sync platform-nightly --prune','Health: Healthy · Sync: Synced ✔']
     };
     var running=false, clock=0, clockT=null;
     function fmt(n){var m=Math.floor(n/60),s=n%60;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s}
