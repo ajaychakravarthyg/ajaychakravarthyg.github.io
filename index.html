@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://ajaychakravarthyg.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2714%27%20fill=%27%230F2A5C%27/%3E%3Ctext%20x=%2732%27%20y=%2743%27%20font-family=%27Arial,sans-serif%27%20font-size=%2728%27%20font-weight=%27700%27%20fill=%27white%27%20text-anchor=%27middle%27%3EAC%3C/text%3E%3C/svg%3E">
-<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('ajay-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('introSeen')){document.documentElement.classList.add('intro');sessionStorage.setItem('introSeen','1')}}catch(e){}try{var t=localStorage.getItem('ajay-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
@@ -292,8 +292,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 /* ---------- motion ---------- */
 .card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s}
 .proj:hover,.role-card:hover,.cred:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(14,23,38,.05),0 14px 34px rgba(14,23,38,.10)}
-.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
-.js .reveal.in{opacity:1;transform:none}
 .js .hero .rise{opacity:0;transform:translateY(16px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i,0) * 90ms + 80ms)}
 .js .portrait{animation:portraitIn 1s cubic-bezier(.2,.7,.2,1) .15s both}
 .portrait-card{animation:floaty 6s ease-in-out 1.2s infinite}
@@ -356,6 +354,66 @@ body:has(.reach[open]){overflow:hidden}
 @keyframes draw{to{stroke-dashoffset:0}}
 @media (max-width:620px){.f-grid{grid-template-columns:1fr}.reach-form{padding:22px 18px}.reach-actions .btn{flex:1;justify-content:center}}
 
+
+/* ---------- motion v2 ---------- */
+:root{--ease:cubic-bezier(.16,.84,.24,1)}
+.js .reveal{opacity:0;translate:0 30px;transition:opacity .75s var(--ease),translate .9s var(--ease),scale .9s var(--ease),filter .75s var(--ease),transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.js .reveal.out-top{translate:0 -30px}
+.js .reveal[data-anim="left"]{translate:-48px 0}
+.js .reveal[data-anim="right"]{translate:48px 0}
+.js .reveal[data-anim="zoom"]{scale:.9;translate:0 18px}
+.js .reveal[data-anim="blur"]{filter:blur(10px);translate:0 16px}
+.js .reveal.in{opacity:1;translate:none;scale:none;filter:none}
+/* heading underline draw */
+.sec-head h2::after{content:"";display:block;width:56px;height:3px;border-radius:3px;margin-top:14px;background:linear-gradient(90deg,var(--accent),var(--ok));transform-origin:left;scale:0 1;transition:scale .9s var(--ease) .25s}
+.sec-head.in h2::after,html:not(.js) .sec-head h2::after{scale:1 1}
+/* staggered children */
+.js .sgroup .tool{opacity:0;scale:.82;transition:opacity .45s var(--ease),scale .5s var(--ease),transform .2s ease,border-color .2s,box-shadow .2s;transition-delay:calc(var(--k,0) * 35ms + 120ms)}
+.js .sgroup.in .tool{opacity:1;scale:none}
+.js .ch .lg{opacity:0;translate:0 10px;transition:opacity .4s var(--ease),translate .5s var(--ease),transform .2s,border-color .2s;transition-delay:calc(var(--k,0) * 55ms + 250ms)}
+.js .ch.in .lg{opacity:1;translate:none}
+.js .stats .stat{opacity:0;translate:0 14px;transition:opacity .5s var(--ease),translate .6s var(--ease);transition-delay:calc(var(--k,0) * 80ms + 150ms)}
+.js .stats.in .stat{opacity:1;translate:none}
+.js .ladder .rung{opacity:0;translate:-24px 0;transition:opacity .5s var(--ease),translate .6s var(--ease);transition-delay:calc(var(--k,0) * 140ms + 200ms)}
+.js .org.in .rung{opacity:1;translate:none}
+/* hero background */
+.hero{position:relative;overflow:hidden}
+.hero > .wrap{position:relative;z-index:1}
+.hero-bg{position:absolute;inset:0;pointer-events:none;z-index:0;translate:0 calc(var(--sy,0) * .25px)}
+.hero-bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
+.hero-bg i:nth-child(1){width:520px;height:520px;left:-140px;top:-160px;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 38%,transparent),transparent 70%);animation:drift1 18s ease-in-out infinite}
+.hero-bg i:nth-child(2){width:460px;height:460px;right:-120px;top:120px;background:radial-gradient(circle,color-mix(in srgb,var(--ok) 30%,transparent),transparent 70%);animation:drift2 22s ease-in-out infinite}
+.hero-bg i:nth-child(3){width:380px;height:380px;left:38%;bottom:-200px;background:radial-gradient(circle,color-mix(in srgb,#8E75B2 30%,transparent),transparent 70%);animation:drift1 26s ease-in-out infinite reverse}
+.hero-bg::after{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1px);background-size:22px 22px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%)}
+@keyframes drift1{50%{transform:translate(60px,40px) scale(1.08)}}
+@keyframes drift2{50%{transform:translate(-50px,-30px) scale(1.1)}}
+.portrait-frame{translate:0 calc(var(--sy,0) * -.06px)}
+/* nav hide on scroll down */
+.nav{transition:translate .35s var(--ease),background .3s,box-shadow .3s}
+.nav.hide{translate:0 -100%}
+.nav.scrolled{box-shadow:0 6px 24px rgba(14,23,38,.06)}
+/* ---------- intro splash ---------- */
+.intro-splash{display:none}
+.intro .intro-splash{display:grid;place-items:center;position:fixed;inset:0;z-index:200;background:var(--bg);clip-path:inset(0 0 0 0);animation:splashOut .7s cubic-bezier(.76,0,.24,1) 1.45s forwards;cursor:pointer}
+.intro-in{display:flex;flex-direction:column;align-items:center;gap:14px}
+.intro-badge{width:72px;height:72px;border-radius:20px;background:var(--brand);color:var(--bg);display:grid;place-items:center;font:800 26px var(--f-head);animation:badgePop .6s cubic-bezier(.34,1.56,.64,1) both}
+.intro-name{font:800 22px var(--f-head);color:var(--ink);letter-spacing:-.01em;animation:rise .6s var(--ease) .15s both}
+.intro-steps{display:flex;gap:14px;font:500 12px var(--f-mono);color:var(--muted)}
+.intro-steps span{display:inline-flex;align-items:center;gap:6px;opacity:.35;animation:stepOn .3s ease forwards}
+.intro-steps span::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid currentColor;box-sizing:border-box}
+.intro-steps span:nth-child(1){animation-delay:.35s}.intro-steps span:nth-child(2){animation-delay:.6s}.intro-steps span:nth-child(3){animation-delay:.85s}.intro-steps span:nth-child(4){animation-delay:1.1s}
+.intro-bar{width:220px;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+.intro-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--accent),var(--ok));transform-origin:left;animation:barFill 1.3s cubic-bezier(.65,0,.35,1) .1s both}
+@keyframes splashOut{to{clip-path:inset(0 0 100% 0)}}
+@keyframes badgePop{from{opacity:0;transform:scale(.5) rotate(-12deg)}}
+@keyframes stepOn{to{opacity:1;color:var(--ok)}}
+@keyframes barFill{from{transform:scaleX(0)}}
+@keyframes navIn{from{translate:0 -100%;opacity:0}}
+.js.intro .hero .rise{animation-delay:calc(var(--i,0) * 90ms + 1.65s)}
+.js.intro .portrait{animation-delay:1.55s}
+.js.intro .nav{animation:navIn .6s var(--ease) 1.6s backwards}
+.js.intro .hero .stats .stat{transition-delay:calc(var(--k,0) * 80ms + 1.9s)}
+
 /* ---------- responsive ---------- */
 @media (max-width:1000px){
   .stats{grid-template-columns:repeat(3,1fr)}
@@ -405,10 +463,11 @@ body:has(.reach[open]){overflow:hidden}
 .pipe-demo + .pipe-time{margin-left:0}
 .verify{font-size:13.5px;margin-top:6px}
 @media (max-width:380px){.brand{font-size:14px;gap:8px}.nav-in{gap:10px}.nav-act{gap:6px}.icon-btn{width:34px;height:34px}.nav .btn-cv{padding:0 10px}}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.js .reveal,.js .hero .rise,.js .portrait{opacity:1!important;transform:none!important}}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.js .reveal,.js .hero .rise,.js .portrait,.js .sgroup .tool,.js .ch .lg,.js .stats .stat,.js .ladder .rung{opacity:1!important;transform:none!important;translate:none!important;scale:none!important;filter:none!important}.sec-head h2::after{scale:1 1}.intro-splash{display:none!important}}
 @media print{
   .js .reveal,.js .hero .rise{opacity:1!important;transform:none!important}
-  .progress,.console{display:none!important}
+  .progress,.console,.intro-splash,.hero-bg{display:none!important}
+  .js .reveal,.js .sgroup .tool,.js .ch .lg,.js .stats .stat,.js .ladder .rung{opacity:1!important;translate:none!important;scale:none!important;filter:none!important}
   .nav,.cta,.contact .btn,.portrait-card{display:none!important}
   body{background:#fff}
   .card,.stats{box-shadow:none}
@@ -417,6 +476,7 @@ body:has(.reach[open]){overflow:hidden}
 </style>
 </head>
 <body>
+<div class="intro-splash" id="intro" aria-hidden="true"><div class="intro-in"><span class="intro-badge">AC</span><span class="intro-name">Ajay Chakravarthy G</span><span class="intro-steps"><span>build</span><span>test</span><span>scan</span><span>deploy</span></span><span class="intro-bar"><i></i></span></div></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -468,6 +528,7 @@ body:has(.reach[open]){overflow:hidden}
 
 <!-- ================= HERO ================= -->
 <section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap">
     <div class="hero-grid">
       <div>
@@ -510,14 +571,14 @@ body:has(.reach[open]){overflow:hidden}
 <!-- ================= ABOUT ================= -->
 <section class="block" id="about">
   <div class="wrap">
-    <div class="sec-head reveal"><div><p class="kicker">About</p><h2>Summary</h2></div></div>
+    <div class="sec-head reveal" data-anim="blur"><div><p class="kicker">About</p><h2>Summary</h2></div></div>
     <div class="about">
-      <div class="about-text reveal">
+      <div class="about-text reveal" data-anim="left">
         <p>I&rsquo;m a <strong>DevOps Engineer with ~3 years of hands-on experience</strong> in CI/CD automation at <strong>Tagit</strong>, a product-based fintech company. Banks use its Mobeix platform to run their digital banking apps.</p>
         <p>I build and improve <strong>GitLab CI/CD pipelines for microservices</strong>, ship containers with <strong>Docker and Kubernetes</strong>, and run the AWS infrastructure behind our CI (EC2, ECR, ELB, Aurora). Security checks are part of every pipeline I build, not something added at the end.</p>
         <p>I also help keep production running. I troubleshoot production servers, lead root cause analysis (RCA) after incidents, set up the monitoring alerts, and take on-call shifts for production, pre-prod and SIT environments. I coordinate releases with our development teams and with bank customers, from build to production rollout.</p>
       </div>
-      <aside class="card glance reveal" aria-label="At a glance">
+      <aside class="card glance reveal" data-anim="right" aria-label="At a glance">
         <h3>At a glance</h3>
         <dl>
           <dt>Current role</dt><dd>DevOps Engineer, Tagit</dd>
@@ -537,33 +598,33 @@ body:has(.reach[open]){overflow:hidden}
 <!-- ================= ROLES ================= -->
 <section class="block" id="roles">
   <div class="wrap">
-    <div class="sec-head reveal"><div><p class="kicker">Open to work</p><h2>Roles I&rsquo;m open to</h2></div><p>At Tagit I&rsquo;ve done hands-on work in each of these areas. Here is what each one has looked like in practice.</p></div>
+    <div class="sec-head reveal" data-anim="blur"><div><p class="kicker">Open to work</p><h2>Roles I&rsquo;m open to</h2></div><p>At Tagit I&rsquo;ve done hands-on work in each of these areas. Here is what each one has looked like in practice.</p></div>
     <div class="roles">
-      <article class="card role-card reveal">
+      <article class="card role-card reveal" data-anim="zoom">
         <h3><span><svg><use href="#i-pipe"/></svg></span>DevOps Engineer</h3>
         <p>Moved the Mobeix platform from Jenkins to GitLab CI/CD, built pipelines for 10+ microservice repos, and run one central trigger that drives 15+ downstream pipelines.</p>
       </article>
-      <article class="card role-card reveal">
+      <article class="card role-card reveal" data-anim="zoom">
         <h3><span><svg><use href="#i-cloud"/></svg></span>Cloud Engineer</h3>
         <p>Run AWS infrastructure: the GitLab Runner on EC2, ECR registries, Elastic Load Balancers for three applications, and Aurora databases with backups. AWS Certified Solutions Architect – Associate.</p>
       </article>
-      <article class="card role-card reveal">
+      <article class="card role-card reveal" data-anim="zoom">
         <h3><span><svg><use href="#i-shield"/></svg></span>DevSecOps Engineer</h3>
         <p>Built a security pipeline (Semgrep, SonarQube, Trivy) that scans only changed components and cut scan time by 70%. Also run Mend SCA reports for bank clients, Cosign image signing and SBOMs.</p>
       </article>
-      <article class="card role-card reveal">
+      <article class="card role-card reveal" data-anim="zoom">
         <h3><span><svg><use href="#i-pulse"/></svg></span>Site Reliability Engineer</h3>
         <p>Troubleshoot production servers and lead root cause analysis (RCA) after incidents. Set up Prometheus, Grafana and Kibana alerts, and provide on-call support for production, pre-prod and SIT.</p>
       </article>
-      <article class="card role-card reveal">
+      <article class="card role-card reveal" data-anim="zoom">
         <h3><span><svg><use href="#i-layers"/></svg></span>Platform Engineer</h3>
         <p>Built self-service GitLab CI templates used by 50+ developers, a shared CI runner platform, and one-command product installs with Claude Code skills.</p>
       </article>
-      <article class="card role-card reveal">
+      <article class="card role-card reveal" data-anim="zoom">
         <h3><span><svg><use href="#i-rocket"/></svg></span>Release Engineer</h3>
         <p>Coordinate release activities with development teams and bank customers. Manage artifact promotion through Nexus, nightly builds deployed with Argo CD, and iOS/Android builds sent to testers.</p>
       </article>
-      <article class="card role-card reveal">
+      <article class="card role-card reveal" data-anim="zoom">
         <h3><span><svg><use href="#i-server"/></svg></span>Infrastructure Engineer</h3>
         <p>Run on-prem Kubernetes clusters (Rancher RKE2) and Linux servers (Ubuntu, RHEL, CentOS), and set up full Docker and Podman stacks for each product environment.</p>
       </article>
@@ -574,7 +635,7 @@ body:has(.reach[open]){overflow:hidden}
 <!-- ================= EXPERIENCE ================= -->
 <section class="block" id="experience">
   <div class="wrap">
-    <div class="sec-head reveal"><div><p class="kicker">Experience</p><h2>My journey at Tagit</h2></div><p>The story behind the CV: how my work grew from security scans to running releases, environments and Kubernetes.</p></div>
+    <div class="sec-head reveal" data-anim="blur"><div><p class="kicker">Experience</p><h2>My journey at Tagit</h2></div><p>The story behind the CV: how my work grew from security scans to running releases, environments and Kubernetes.</p></div>
 
     <div class="card org reveal">
       <div class="org-head">
@@ -593,7 +654,7 @@ body:has(.reach[open]){overflow:hidden}
     </div>
 
     <ol class="journey" id="journey">
-        <li class="ch reveal">
+        <li class="ch reveal" data-anim="right">
           <span class="ch-node" aria-hidden="true">01</span>
           <div class="card ch-card">
             <h3>Where I started: DevSecOps</h3>
@@ -601,7 +662,7 @@ body:has(.reach[open]){overflow:hidden}
             <div class="ch-logos"><span class="lg"><span class="lg-ic"><img src="icons/zap.svg" alt="" loading="lazy"></span>OWASP ZAP</span><span class="lg"><span class="lg-ic"><img src="icons/owasp.svg" alt="" loading="lazy"></span>Dependency-Check</span></div>
           </div>
         </li>
-        <li class="ch reveal">
+        <li class="ch reveal" data-anim="right">
           <span class="ch-node" aria-hidden="true">02</span>
           <div class="card ch-card">
             <h3>General CI/CD pipelines</h3>
@@ -609,7 +670,7 @@ body:has(.reach[open]){overflow:hidden}
             <div class="ch-logos"><span class="lg"><span class="lg-ic"><img src="icons/gitlab.svg" alt="" loading="lazy"></span>GitLab CI</span><span class="lg"><span class="lg-ic"><img src="icons/java.svg" alt="" loading="lazy"></span>Java</span><span class="lg"><span class="lg-ic"><img src="icons/angular.svg" alt="" loading="lazy"></span>Angular</span><span class="lg"><span class="lg-ic"><img src="icons/apachemaven.svg" alt="" loading="lazy"></span>Maven</span><span class="lg"><span class="lg-ic"><img src="icons/gradle.svg" alt="" loading="lazy"></span>Gradle</span><span class="lg"><span class="lg-ic"><img src="icons/sonatype.svg" alt="" loading="lazy"></span>Nexus</span><span class="lg"><span class="lg-ic"><img src="icons/sonarqubeserver.svg" alt="" loading="lazy"></span>SonarQube</span></div>
           </div>
         </li>
-        <li class="ch reveal">
+        <li class="ch reveal" data-anim="right">
           <span class="ch-node" aria-hidden="true">03</span>
           <div class="card ch-card">
             <h3>Platform images and a modern repo structure</h3>
@@ -617,7 +678,7 @@ body:has(.reach[open]){overflow:hidden}
             <div class="ch-logos"><span class="lg"><span class="lg-ic"><img src="icons/docker.svg" alt="" loading="lazy"></span>Docker</span><span class="lg"><span class="lg-ic"><img src="icons/podman.svg" alt="" loading="lazy"></span>Podman</span><span class="lg"><span class="lg-ic"><img src="icons/sonatype.svg" alt="" loading="lazy"></span>Nexus registry</span><span class="lg"><span class="lg-ic"><img src="icons/sonarqubeserver.svg" alt="" loading="lazy"></span>SonarQube</span></div>
           </div>
         </li>
-        <li class="ch reveal">
+        <li class="ch reveal" data-anim="right">
           <span class="ch-node" aria-hidden="true">04</span>
           <div class="card ch-card">
             <h3>Release activities with teams and bank clients</h3>
@@ -625,7 +686,7 @@ body:has(.reach[open]){overflow:hidden}
             <div class="ch-logos"><span class="lg"><span class="lg-ic"><img src="icons/jira.svg" alt="" loading="lazy"></span>Jira</span><span class="lg"><span class="lg-ic"><img src="icons/confluence.svg" alt="" loading="lazy"></span>Confluence</span><span class="lg"><span class="lg-ic"><img src="icons/gitlab.svg" alt="" loading="lazy"></span>GitLab</span></div>
           </div>
         </li>
-        <li class="ch reveal">
+        <li class="ch reveal" data-anim="right">
           <span class="ch-node" aria-hidden="true">05</span>
           <div class="card ch-card">
             <h3>Product setup across environments</h3>
@@ -633,7 +694,7 @@ body:has(.reach[open]){overflow:hidden}
             <div class="ch-logos"><span class="lg"><span class="lg-ic"><img src="icons/linux.svg" alt="" loading="lazy"></span>Linux</span><span class="lg"><span class="lg-ic"><img src="icons/redhat.svg" alt="" loading="lazy"></span>RHEL</span><span class="lg"><span class="lg-ic"><img src="icons/ubuntu.svg" alt="" loading="lazy"></span>Ubuntu</span><span class="lg"><span class="lg-ic"><img src="icons/docker.svg" alt="" loading="lazy"></span>Docker</span><span class="lg"><span class="lg-ic"><img src="icons/confluence.svg" alt="" loading="lazy"></span>Docs</span></div>
           </div>
         </li>
-        <li class="ch reveal">
+        <li class="ch reveal" data-anim="right">
           <span class="ch-node" aria-hidden="true">06</span>
           <div class="card ch-card">
             <h3>Troubleshooting with clients and teams</h3>
@@ -641,7 +702,7 @@ body:has(.reach[open]){overflow:hidden}
             <div class="ch-logos"><span class="lg"><span class="lg-ic"><img src="icons/gnubash.svg" alt="" loading="lazy"></span>Bash</span><span class="lg"><span class="lg-ic"><img src="icons/elasticsearch.svg" alt="" loading="lazy"></span>Elasticsearch</span><span class="lg"><span class="lg-ic"><img src="icons/kibana.svg" alt="" loading="lazy"></span>Kibana</span><span class="lg"><span class="lg-ic"><img src="icons/grafana.svg" alt="" loading="lazy"></span>Grafana</span></div>
           </div>
         </li>
-        <li class="ch reveal">
+        <li class="ch reveal" data-anim="right">
           <span class="ch-node" aria-hidden="true">07</span>
           <div class="card ch-card">
             <h3>DevSecOps, built into every pipeline</h3>
@@ -649,7 +710,7 @@ body:has(.reach[open]){overflow:hidden}
             <div class="ch-logos"><span class="lg"><span class="lg-ic"><b class="mono-ic" style="--m:#FF6A00">M</b></span>Mend</span><span class="lg"><span class="lg-ic"><b class="mono-ic" style="--m:#1B9C85">SG</b></span>Semgrep</span><span class="lg"><span class="lg-ic"><img src="icons/trivy.svg" alt="" loading="lazy"></span>Trivy</span><span class="lg"><span class="lg-ic"><b class="mono-ic" style="--m:#4285F4">OSV</b></span>OSV</span><span class="lg"><span class="lg-ic"><b class="mono-ic" style="--m:#6B46C1">SBOM</b></span>SBOM</span><span class="lg"><span class="lg-ic"><img src="icons/sigstore.svg" alt="" loading="lazy"></span>Cosign</span><span class="lg"><span class="lg-ic"><b class="mono-ic" style="--m:#B5292D">JC</b></span>JaCoCo</span></div>
           </div>
         </li>
-        <li class="ch reveal">
+        <li class="ch reveal" data-anim="right">
           <span class="ch-node" aria-hidden="true">08</span>
           <div class="card ch-card">
             <h3>Nightly environments on Kubernetes</h3>
@@ -657,7 +718,7 @@ body:has(.reach[open]){overflow:hidden}
             <div class="ch-logos"><span class="lg"><span class="lg-ic"><img src="icons/kubernetes.svg" alt="" loading="lazy"></span>Kubernetes</span><span class="lg"><span class="lg-ic"><img src="icons/argocd.svg" alt="" loading="lazy"></span>Argo CD</span><span class="lg"><span class="lg-ic"><img src="icons/rancher.svg" alt="" loading="lazy"></span>Rancher RKE2</span><span class="lg"><span class="lg-ic"><img src="icons/docker.svg" alt="" loading="lazy"></span>Docker</span></div>
           </div>
         </li>
-        <li class="ch reveal">
+        <li class="ch reveal" data-anim="right">
           <span class="ch-node" aria-hidden="true">09</span>
           <div class="card ch-card">
             <h3>The AI era</h3>
@@ -718,7 +779,7 @@ body:has(.reach[open]){overflow:hidden}
 <!-- ================= SKILLS ================= -->
 <section class="block" id="skills">
   <div class="wrap">
-    <div class="sec-head reveal"><div><p class="kicker">Skills</p><h2>Tools I work with</h2></div><p>The tools I use day to day across CI/CD, cloud, security and operations.</p></div>
+    <div class="sec-head reveal" data-anim="blur"><div><p class="kicker">Skills</p><h2>Tools I work with</h2></div><p>The tools I use day to day across CI/CD, cloud, security and operations.</p></div>
     <div class="sgroups">
       <div class="card sgroup reveal">
         <h3>CI/CD &amp; Build</h3>
@@ -767,13 +828,13 @@ body:has(.reach[open]){overflow:hidden}
 <!-- ================= CREDENTIALS ================= -->
 <section class="block" id="education">
   <div class="wrap">
-    <div class="sec-head reveal"><div><p class="kicker">Qualifications</p><h2>Education &amp; certification</h2></div></div>
+    <div class="sec-head reveal" data-anim="blur"><div><p class="kicker">Qualifications</p><h2>Education &amp; certification</h2></div></div>
     <div class="creds">
-      <article class="card cred reveal">
+      <article class="card cred reveal" data-anim="left">
         <span class="cred-ic aws">AWS</span>
         <div><h3>AWS Certified Solutions Architect – Associate</h3><p>Amazon Web Services</p><p class="verify">Validation no. <span class="mono">S83XWE11WEF11DWZ</span> · <a href="https://aws.amazon.com/verification" target="_blank" rel="noopener">Verify on AWS ↗</a></p></div>
       </article>
-      <article class="card cred reveal">
+      <article class="card cred reveal" data-anim="right">
         <span class="cred-ic"><img src="psg-itech.png" alt="" width="200" height="200"></span>
         <div><h3>Bachelor of Engineering</h3><p>PSG Institute of Technology and Applied Research, Coimbatore · 2017 – 2021</p></div>
       </article>
@@ -784,7 +845,7 @@ body:has(.reach[open]){overflow:hidden}
 <!-- ================= CONTACT ================= -->
 <section class="block" id="contact">
   <div class="wrap">
-    <div class="card contact reveal">
+    <div class="card contact reveal" data-anim="zoom">
       <div>
         <p class="kicker">Contact</p>
         <h2>Let&rsquo;s talk about your next DevOps hire.</h2>
@@ -873,30 +934,65 @@ body:has(.reach[open]){overflow:hidden}
   }
   addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll); onScroll();
 
-  /* reveal */
+  /* stagger indexes */
+  [].forEach.call(document.querySelectorAll('.sgroup'),function(g){ [].forEach.call(g.querySelectorAll('.tool'),function(t,i){t.style.setProperty('--k',i)}); });
+  [].forEach.call(document.querySelectorAll('.ch'),function(c){ [].forEach.call(c.querySelectorAll('.lg'),function(t,i){t.style.setProperty('--k',i)}); });
+  [].forEach.call(document.querySelectorAll('.stats .stat'),function(t,i){t.style.setProperty('--k',i)});
+  [].forEach.call(document.querySelectorAll('.ladder .rung'),function(t,i){t.style.setProperty('--k',i)});
+
+  /* count-up (re-runs every time stats come into view) */
+  var introOn=root.classList.contains('intro');
+  function runCount(el,delay){
+    var to=parseFloat(el.dataset.to), dec=(el.dataset.to.split('.')[1]||'').length, dur=1300;
+    el.textContent=(0).toFixed(dec);
+    setTimeout(function(){
+      var t0=null;
+      function step(t){ if(!t0)t0=t; var k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3); el.textContent=(to*e).toFixed(dec); if(k<1)requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+      setTimeout(function(){ el.textContent=to.toFixed(dec); }, dur+150);
+    },delay||0);
+  }
+  var counts=[].slice.call(document.querySelectorAll('.count'));
+
+  /* reveal in both scroll directions */
   var rev=[].slice.call(document.querySelectorAll('.reveal'));
   if('IntersectionObserver' in window && !reduce){
     var ro=new IntersectionObserver(function(es){es.forEach(function(e){
+      var t=e.target;
       if(e.isIntersecting){
-        var sib=[].slice.call(e.target.parentNode.children).filter(function(n){return n.classList.contains('reveal')});
-        e.target.style.transitionDelay=Math.min(sib.indexOf(e.target),6)*70+'ms';
-        e.target.classList.add('in'); ro.unobserve(e.target);
-      }})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+        var sib=[].slice.call(t.parentNode.children).filter(function(n){return n.classList.contains('reveal')});
+        t.style.transitionDelay=Math.min(sib.indexOf(t),6)*80+'ms';
+        t.classList.remove('out-top'); t.classList.add('in');
+        if(t.classList.contains('stats')){ var d=introOn?1900:250; introOn=false; counts.forEach(function(c){runCount(c,d)}); }
+      } else {
+        t.style.transitionDelay='0ms';
+        t.classList.remove('in');
+        t.classList.toggle('out-top', e.boundingClientRect.top < 0);
+      }
+    })},{rootMargin:'0px 0px -6% 0px',threshold:.06});
     rev.forEach(function(el){ro.observe(el)});
   } else rev.forEach(function(el){el.classList.add('in')});
 
-  /* count-up */
-  var counts=[].slice.call(document.querySelectorAll('.count'));
-  function runCount(el){
-    var to=parseFloat(el.dataset.to), dec=(el.dataset.to.split('.')[1]||'').length, t0=null, dur=1400;
-    function step(t){ if(!t0)t0=t; var k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3);
-      el.textContent=(to*e).toFixed(dec); if(k<1)requestAnimationFrame(step); }
-    requestAnimationFrame(step);
-    setTimeout(function(){ el.textContent=to.toFixed(dec); }, dur+150);
+  /* parallax + nav hide/show */
+  var nav=document.querySelector('.nav'), hero=document.querySelector('.hero'), lastY=scrollY, ticking=false;
+  function onMove(){
+    var y=scrollY;
+    if(!reduce && y<innerHeight*1.2) hero.style.setProperty('--sy',y.toFixed(0));
+    var menuOpen=document.getElementById('navlinks').classList.contains('open');
+    if(!menuOpen && y>lastY+4 && y>220) nav.classList.add('hide'); else if(y<lastY-4 || y<220) nav.classList.remove('hide');
+    nav.classList.toggle('scrolled', y>8);
+    lastY=y; ticking=false;
   }
-  if(!reduce && 'IntersectionObserver' in window){
-    var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){runCount(e.target);co.unobserve(e.target)}})},{threshold:.6});
-    counts.forEach(function(c){c.textContent='0';co.observe(c)});
+  addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(onMove); } },{passive:true});
+
+  /* intro splash */
+  var intro=document.getElementById('intro');
+  if(intro){
+    if(root.classList.contains('intro')){
+      var kill=function(){ if(intro.parentNode) intro.parentNode.removeChild(intro); };
+      intro.addEventListener('click',function(){ intro.style.animation='splashOut .45s cubic-bezier(.76,0,.24,1) forwards'; setTimeout(kill,460); });
+      setTimeout(kill,2300);
+    } else intro.parentNode.removeChild(intro);
   }
 
   /* live pipeline */
