@@ -373,7 +373,7 @@ body:has(.reach[open]){overflow:hidden}
 .js .sgroup.in .tool{opacity:1;scale:none}
 .js .ch .lg{opacity:0;translate:0 10px;transition:opacity .4s var(--ease),translate .5s var(--ease),transform .2s,border-color .2s;transition-delay:calc(var(--k,0) * 55ms + 250ms)}
 .js .ch.in .lg{opacity:1;translate:none}
-.js .stats .stat{opacity:0;translate:0 14px;transition:opacity .5s var(--ease),translate .6s var(--ease);transition-delay:calc(var(--k,0) * 80ms + 150ms)}
+.js .stats .stat{opacity:0;translate:0 14px;transition:opacity .45s var(--ease),translate .5s var(--ease);transition-delay:calc(var(--k,0) * 45ms)}
 .js .stats.in .stat{opacity:1;translate:none}
 .js .ladder .rung{opacity:0;translate:-24px 0;transition:opacity .5s var(--ease),translate .6s var(--ease);transition-delay:calc(var(--k,0) * 140ms + 200ms)}
 .js .org.in .rung{opacity:1;translate:none}
@@ -413,7 +413,7 @@ body:has(.reach[open]){overflow:hidden}
 .js.intro .hero .rise{animation-delay:calc(var(--i,0) * 90ms + 1.65s)}
 .js.intro .portrait{animation-delay:1.55s}
 .js.intro .nav{animation:navIn .6s var(--ease) 1.6s backwards}
-.js.intro .hero .stats .stat{transition-delay:calc(var(--k,0) * 80ms + 1.9s)}
+.js.intro .hero .stats .stat{transition-delay:calc(var(--k,0) * 60ms + 1.8s)}
 
 
 /* ---------- motion v3 ---------- */
@@ -423,7 +423,14 @@ body:has(.reach[open]){overflow:hidden}
 #typer{color:var(--ink)}
 .tp-caret{display:inline-block;width:8px;height:1.1em;margin-left:3px;background:var(--accent);animation:blink 1s steps(1) infinite;vertical-align:middle}
 /* marquee */
-.marquee{margin-top:22px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-row{display:flex;align-items:center;gap:14px;margin-top:22px}
+.mq-label{flex:none;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--accent);color:#fff;font:600 12.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 30%,transparent)}
+.mq-label:hover{text-decoration:none;filter:brightness(1.08)}
+.mq-label::after{content:":";margin-left:-7px}
+.mq-dot{width:7px;height:7px;border-radius:50%;background:#fff;animation:pulse 1.6s ease-in-out infinite}
+:root[data-theme="dark"] .mq-label{color:#0B111C}:root[data-theme="dark"] .mq-dot{background:#0B111C}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .mq-label{color:#0B111C}:root:not([data-theme="light"]) .mq-dot{background:#0B111C}}
+.marquee{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .mq-track{display:flex;width:max-content;animation:mq 48s linear infinite}
 .marquee:hover .mq-track{animation-play-state:paused}
 .mq-set{display:flex;gap:10px;padding-right:10px}
@@ -511,7 +518,7 @@ body:has(.reach[open]){overflow:hidden}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.js .reveal,.js .hero .rise,.js .portrait,.js .sgroup .tool,.js .ch .lg,.js .stats .stat,.js .ladder .rung{opacity:1!important;transform:none!important;translate:none!important;scale:none!important;filter:none!important}.sec-head h2::after{scale:1 1}.intro-splash{display:none!important}.js .sec-head .w{opacity:1!important;translate:none!important}.mq-track{animation:none!important}}
 @media print{
   .js .reveal,.js .hero .rise{opacity:1!important;transform:none!important}
-  .progress,.console,.intro-splash,.hero-bg,.totop,.marquee,.typer{display:none!important}
+  .progress,.console,.intro-splash,.hero-bg,.totop,.mq-row,.typer{display:none!important}
   .js .sec-head .w{opacity:1!important;translate:none!important}
   .js .reveal,.js .sgroup .tool,.js .ch .lg,.js .stats .stat,.js .ladder .rung{opacity:1!important;translate:none!important;scale:none!important;filter:none!important}
   .nav,.cta,.contact .btn,.portrait-card{display:none!important}
@@ -612,8 +619,11 @@ body:has(.reach[open]){overflow:hidden}
       <div class="stat" role="listitem"><b><span class="count" data-to="70">70</span>%</b><span>faster security scans</span></div>
       <div class="stat" role="listitem"><b><span class="count" data-to="80">80</span>%</b><span>less manual code-review time</span></div>
     </div>
-    <div class="marquee rise" style="--i:7" aria-hidden="true">
+    <div class="mq-row rise" style="--i:7">
+      <a class="mq-label" href="#skills"><span class="mq-dot"></span>Skills</a>
+      <div class="marquee" aria-hidden="true">
       <div class="mq-track"><div class="mq-set"><span class="mq-item"><img src="icons/gitlab.svg" alt="" loading="lazy">GitLab CI/CD</span><span class="mq-item"><img src="icons/kubernetes.svg" alt="" loading="lazy">Kubernetes</span><span class="mq-item"><img src="icons/docker.svg" alt="" loading="lazy">Docker</span><span class="mq-item"><img src="icons/argocd.svg" alt="" loading="lazy">Argo CD</span><span class="mq-item"><img src="icons/aws.svg" alt="" loading="lazy">AWS</span><span class="mq-item"><img src="icons/jenkins.svg" alt="" loading="lazy">Jenkins</span><span class="mq-item"><img src="icons/sonarqubeserver.svg" alt="" loading="lazy">SonarQube</span><span class="mq-item"><img src="icons/trivy.svg" alt="" loading="lazy">Trivy</span><span class="mq-item"><img src="icons/sigstore.svg" alt="" loading="lazy">Cosign</span><span class="mq-item"><img src="icons/prometheus.svg" alt="" loading="lazy">Prometheus</span><span class="mq-item"><img src="icons/grafana.svg" alt="" loading="lazy">Grafana</span><span class="mq-item"><img src="icons/elasticsearch.svg" alt="" loading="lazy">Elasticsearch</span><span class="mq-item"><img src="icons/apachemaven.svg" alt="" loading="lazy">Maven</span><span class="mq-item"><img src="icons/gradle.svg" alt="" loading="lazy">Gradle</span><span class="mq-item"><img src="icons/sonatype.svg" alt="" loading="lazy">Nexus</span><span class="mq-item"><img src="icons/rancher.svg" alt="" loading="lazy">Rancher RKE2</span><span class="mq-item"><img src="icons/podman.svg" alt="" loading="lazy">Podman</span><span class="mq-item"><img src="icons/python.svg" alt="" loading="lazy">Python</span><span class="mq-item"><img src="icons/linux.svg" alt="" loading="lazy">Linux</span><span class="mq-item"><img src="icons/githubactions.svg" alt="" loading="lazy">GitHub Actions</span></div><div class="mq-set" aria-hidden="true"><span class="mq-item"><img src="icons/gitlab.svg" alt="" loading="lazy">GitLab CI/CD</span><span class="mq-item"><img src="icons/kubernetes.svg" alt="" loading="lazy">Kubernetes</span><span class="mq-item"><img src="icons/docker.svg" alt="" loading="lazy">Docker</span><span class="mq-item"><img src="icons/argocd.svg" alt="" loading="lazy">Argo CD</span><span class="mq-item"><img src="icons/aws.svg" alt="" loading="lazy">AWS</span><span class="mq-item"><img src="icons/jenkins.svg" alt="" loading="lazy">Jenkins</span><span class="mq-item"><img src="icons/sonarqubeserver.svg" alt="" loading="lazy">SonarQube</span><span class="mq-item"><img src="icons/trivy.svg" alt="" loading="lazy">Trivy</span><span class="mq-item"><img src="icons/sigstore.svg" alt="" loading="lazy">Cosign</span><span class="mq-item"><img src="icons/prometheus.svg" alt="" loading="lazy">Prometheus</span><span class="mq-item"><img src="icons/grafana.svg" alt="" loading="lazy">Grafana</span><span class="mq-item"><img src="icons/elasticsearch.svg" alt="" loading="lazy">Elasticsearch</span><span class="mq-item"><img src="icons/apachemaven.svg" alt="" loading="lazy">Maven</span><span class="mq-item"><img src="icons/gradle.svg" alt="" loading="lazy">Gradle</span><span class="mq-item"><img src="icons/sonatype.svg" alt="" loading="lazy">Nexus</span><span class="mq-item"><img src="icons/rancher.svg" alt="" loading="lazy">Rancher RKE2</span><span class="mq-item"><img src="icons/podman.svg" alt="" loading="lazy">Podman</span><span class="mq-item"><img src="icons/python.svg" alt="" loading="lazy">Python</span><span class="mq-item"><img src="icons/linux.svg" alt="" loading="lazy">Linux</span><span class="mq-item"><img src="icons/githubactions.svg" alt="" loading="lazy">GitHub Actions</span></div></div>
+    </div>
     </div>
   </div>
 </section>
@@ -1039,6 +1049,26 @@ body:has(.reach[open]){overflow:hidden}
     b.appendChild(sp); setTimeout(function(){ sp.remove(); },650);
   });
 
+
+  /* resume download notification (email). Visit the site once with #me to stop alerts for your own downloads. */
+  try{ if(location.hash==='#me'){ localStorage.setItem('ajay-me','1'); } }catch(e){}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest && e.target.closest('a[download]'); if(!a) return;
+    try{ if(localStorage.getItem('ajay-me')) return; if(sessionStorage.getItem('dlNotified')) return; sessionStorage.setItem('dlNotified','1'); }catch(err){}
+    var where=a.closest('.nav')?'Top menu':a.closest('.hero')?'Hero section':a.closest('#contact')?'Contact section':'Page';
+    var ua=navigator.userAgent, dev=/Mobi|Android|iPhone/i.test(ua)?'Mobile':'Desktop';
+    var br=/Edg\//.test(ua)?'Edge':/Chrome\//.test(ua)?'Chrome':/Firefox\//.test(ua)?'Firefox':/Safari\//.test(ua)?'Safari':'Other';
+    var os=/Windows/.test(ua)?'Windows':/Android/.test(ua)?'Android':/iPhone|iPad/.test(ua)?'iOS':/Mac OS/.test(ua)?'macOS':/Linux/.test(ua)?'Linux':'Other';
+    var tz=''; try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone; }catch(err){}
+    var when=new Date().toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'})+' IST';
+    try{
+      fetch('https://formsubmit.co/ajax/ajay.chakravarthyg@gmail.com',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify({_subject:'📄 Someone downloaded your resume',_template:'table',_captcha:'false',
+          event:'Resume downloaded',time:when,button:where,came_from:document.referrer||'Direct / unknown',device:dev+' · '+os+' · '+br,
+          visitor_timezone:tz||'unknown',language:navigator.language||'unknown',screen:screen.width+'×'+screen.height})});
+    }catch(err){}
+  });
+
   /* stagger indexes */
   [].forEach.call(document.querySelectorAll('.sgroup'),function(g){ [].forEach.call(g.querySelectorAll('.tool'),function(t,i){t.style.setProperty('--k',i)}); });
   [].forEach.call(document.querySelectorAll('.ch'),function(c){ [].forEach.call(c.querySelectorAll('.lg'),function(t,i){t.style.setProperty('--k',i)}); });
@@ -1068,7 +1098,7 @@ body:has(.reach[open]){overflow:hidden}
         var sib=[].slice.call(t.parentNode.children).filter(function(n){return n.classList.contains('reveal')});
         t.style.transitionDelay=Math.min(sib.indexOf(t),6)*80+'ms';
         t.classList.remove('out-top'); t.classList.add('in');
-        if(t.classList.contains('stats')){ var d=introOn?1900:250; introOn=false; counts.forEach(function(c){runCount(c,d)}); }
+        if(t.classList.contains('stats')){ if(!t.dataset.counted){ t.dataset.counted='1'; var d=introOn?1800:0; introOn=false; counts.forEach(function(c){runCount(c,d)}); } ro.unobserve(t); }
       } else {
         t.style.transitionDelay='0ms';
         t.classList.remove('in');
@@ -1097,6 +1127,7 @@ body:has(.reach[open]){overflow:hidden}
       var kill=function(){ if(intro.parentNode) intro.parentNode.removeChild(intro); };
       intro.addEventListener('click',function(){ intro.style.animation='splashOut .45s cubic-bezier(.76,0,.24,1) forwards'; setTimeout(kill,460); });
       setTimeout(kill,2300);
+      setTimeout(function(){ root.classList.remove('intro'); },4200);
     } else intro.parentNode.removeChild(intro);
   }
 
