@@ -132,7 +132,12 @@ section.block + section.block{border-top:1px solid var(--line)}
 .org-logo img{width:100%;height:100%;object-fit:contain}
 .org-head h3{font-size:22px;font-weight:800}
 .org-head p{color:var(--muted);font-size:14.5px}
-.org-head .tenure{margin-left:auto;font:500 13px var(--f-mono);color:var(--ink-2);background:var(--surface-2);padding:6px 12px;border-radius:8px}
+.org-head .tenure{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font:500 12.5px var(--f-mono);color:var(--muted);background:var(--surface-2);border:1px solid var(--line);padding:10px 14px;border-radius:10px;text-align:right}
+.org-head .tenure small{font:500 11px var(--f-mono);text-transform:uppercase;letter-spacing:.06em}
+.org-head .tenure b{font:800 20px var(--f-head);color:var(--accent);letter-spacing:-.01em}
+.rung-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rung-tags em{margin-top:0}
+.rung .dur{font-family:var(--f-mono);font-weight:600}
 .ladder{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:24px 0;border-bottom:1px solid var(--line)}
 .rung{position:relative;padding:16px 16px 16px 18px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
 .rung.now{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
@@ -503,7 +508,7 @@ body:has(.reach[open]){overflow:hidden}
   .stat:nth-child(-n+2){border-top:0}
   .impact,.creds{grid-template-columns:1fr}
   .org,.contact{padding:22px}
-  .org-head .tenure{margin-left:0}
+  .org-head .tenure{margin-left:0;align-items:flex-start;text-align:left}
   section.block{padding:56px 0}
   .portrait-card{right:8px;bottom:14px}
   .glance{padding:4px 18px}
@@ -704,12 +709,12 @@ body:has(.reach[open]){overflow:hidden}
           <h3>Tagit</h3>
           <p>Product-based fintech · Builds digital banking platforms for banks · Chennai</p>
         </div>
-        <span class="tenure">May 2024 – Present</span>
+        <span class="tenure"><small>Total experience</small><b class="dur" data-from="2024-05" data-to="now">2 yrs 7 mos</b><span>May 2024 – Present</span></span>
       </div>
       <div class="ladder">
-        <div class="rung"><small>May 2024 – Mar 2025</small><b>Trainee DevOps Engineer</b><em>11 months</em></div>
-        <div class="rung"><small>Apr 2025 – May 2026</small><b>Associate DevOps Engineer</b><em>Promoted</em></div>
-        <div class="rung now"><small>Jun 2026 – Present</small><b>DevOps Engineer</b><em>Promoted · Current</em></div>
+        <div class="rung"><small>May 2024 – Mar 2025</small><b>Trainee DevOps Engineer</b><span class="rung-tags"><em class="dur" data-from="2024-05" data-to="2025-03">11 mos</em></span></div>
+        <div class="rung"><small>Apr 2025 – May 2026</small><b>Associate DevOps Engineer</b><span class="rung-tags"><em class="dur" data-from="2025-04" data-to="2026-05">1 yr 2 mos</em><em>Promoted</em></span></div>
+        <div class="rung now"><small>Jun 2026 – Present</small><b>DevOps Engineer</b><span class="rung-tags"><em class="dur" data-from="2026-06" data-to="now">6 mos</em><em>Promoted · Current</em></span></div>
       </div>
     </div>
 
@@ -1049,6 +1054,18 @@ body:has(.reach[open]){overflow:hidden}
     b.appendChild(sp); setTimeout(function(){ sp.remove(); },650);
   });
 
+
+
+  /* live durations: inclusive month count, "now" = current month */
+  (function(){
+    var n=new Date(), nowM=n.getFullYear()*12+n.getMonth();
+    function m(v){ if(v==='now') return nowM; var p=v.split('-'); return (+p[0])*12+(+p[1]-1); }
+    [].forEach.call(document.querySelectorAll('.dur'),function(el){
+      var t=m(el.dataset.to)-m(el.dataset.from)+1, y=Math.floor(t/12), mo=t%12, out=[];
+      if(y) out.push(y+(y>1?' yrs':' yr')); if(mo||!y) out.push(mo+(mo===1?' mo':' mos'));
+      el.textContent=out.join(' ');
+    });
+  })();
 
   /* resume download notification (email). Visit the site once with #me to stop alerts for your own downloads. */
   try{ if(location.hash==='#me'){ localStorage.setItem('ajay-me','1'); } }catch(e){}
